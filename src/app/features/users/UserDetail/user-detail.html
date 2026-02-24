@@ -1,0 +1,23 @@
+<button (click)="back()" style="margin-bottom:12px;">← Back</button>
+
+<ng-container *ngIf="vm$ | async as vm">
+  <div *ngIf="vm.loading">Loading user…</div>
+
+  <div *ngIf="!vm.loading && vm.error" style="color:#b00020;">
+    {{ vm.error }}
+  </div>
+
+  <div *ngIf="!vm.loading && !vm.error && vm.user">
+    <h3 style="margin:0 0 8px;">{{ vm.user.name }}</h3>
+    <div><b>Username:</b> {{ vm.user.username }}</div>
+    <div><b>Email:</b> {{ vm.user.email }}</div>
+    <div><b>Phone:</b> {{ vm.user.phone }}</div>
+    <div><b>Website:</b> {{ vm.user.website }}</div>
+    <div><b>Company:</b> {{ vm.user.company?.name }}</div>
+    <div>
+      <b>Address:</b>
+      {{ vm.user.address?.street }}, {{ vm.user.address?.suite }},
+      {{ vm.user.address?.city }} {{ vm.user.address?.zipcode }}
+    </div>
+  </div>
+</ng-container>

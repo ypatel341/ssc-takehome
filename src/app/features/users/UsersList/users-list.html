@@ -1,0 +1,29 @@
+<div style="margin-bottom:12px;">
+  <input
+    type="text"
+    placeholder="Search by name, username, email, company..."
+    (input)="setQuery(($any($event.target)).value)"
+    style="padding:8px; width:min(520px, 100%);"
+  />
+</div>
+
+<ng-container *ngIf="vm$ | async as vm">
+  <div *ngIf="vm.loading">Loading users…</div>
+
+  <div *ngIf="!vm.loading && vm.error" style="color:#b00020;">
+    {{ vm.error }}
+  </div>
+
+  <ul *ngIf="!vm.loading && !vm.error" style="padding-left:18px;">
+    <li *ngFor="let u of vm.users" style="margin-bottom:10px;">
+      <a [routerLink]="['/users', u.id]">{{ u.name }}</a>
+      <div style="font-size:12px; opacity:0.8;">
+        {{ u.email }} · {{ u.company?.name }} · {{ u.address?.city }}
+      </div>
+    </li>
+  </ul>
+
+  <div *ngIf="!vm.loading && !vm.error && vm.users.length === 0">
+    No matches.
+  </div>
+</ng-container>
