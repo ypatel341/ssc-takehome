@@ -11,7 +11,7 @@ export class UsersService {
 
   constructor(private http: HttpClient) {
     this.users$ = this.http.get<User[]>(this.baseUrl).pipe(
-      shareReplay(1),
+      shareReplay({ bufferSize: 1, refCount: true }),
       catchError((err) => throwError(() => err))
     );
   }
